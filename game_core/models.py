@@ -1,11 +1,12 @@
 class Player():
-    def __init__(self,name,UID):
+    def __init__(self,name,UID,hp=6):
         self.name=name
         self.UID=UID
-
+        self.hp=hp
 class Piece():
     def __init__(self,owner:Player|None,effect=[]):
         self.owner=owner
+        self.effect=effect
 
 class Cell():
     def __init__(self,x,y):
