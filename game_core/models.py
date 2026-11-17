@@ -11,7 +11,7 @@ class Cell():
     def __init__(self,x,y):
         self.x=x
         self.y=y
-        self.piece:Piece|None=Piece(None)
+        self.piece:Piece|None=None
     
     def get_piece(self):
         return self.piece

@@ -24,4 +24,22 @@ get_piece
 remove_piece
 place_piece
 ```
-Finished the code
+Finished the code![Board](image-3.png)
+
+starting test:
+not working well,because the function raise Error,the program stops.I should find someway to test the Error raise without end program
+![Test](image-4.png)
+
+Find that Pytest is a good way to test things,but I need to learm how to use it...
+![Error](image-5.png)
+Does not work well...I should use `@pytest.mark.parametrize` to pass the paramater in,that also reduse the workload
+![Error1](image-6.png)
+Error again,
+![Error2](image-7.png)
+Once a class is instantiated, the resulting instance is distinct from the original class, even if the parameters are identical...
+
+![Erro3](image-8.png),The test_place_vaild_position faild due to the unexpect error,checking the souce code,find that the code `cell=self.get_cell(x,y)` returns `Cell`,than cell.piece=piece(None) due to the init code in cell.change the code from  `Piece(None)` to `None`
+Old
+![Cell](image-9.png)
+New code
+![New cell](image-10.png)
