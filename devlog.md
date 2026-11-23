@@ -48,3 +48,28 @@ New code
 Successfully passed test 20/20
 
 # rule engine
+In this stage,I decied to make the 
+```
+lines detect
+find ASCEND
+calculate_damage
+is game over
+check winner
+```
+![Code1](image-12.png)
+![Code2](image-13.png)
+Now is the time to test them,before test,I need to know how can I keep the origin board when test.because the board will be modified by the fuctions not that Influence the other test.
+got it from [pytest](https://docs.pytest.org/en/stable/explanation/fixtures.html),The `@pytest.fixture` can be used to fix the board
+
+---
+
+# Day 4
+making the rule engine test,duo to some silly reason,I forget to write the dev log... Finally,all board test has been passed.
+there was a test error while testing `test_calculate_damage()`,the problem was the test_calculate_damage forget to return value,the cause None = int then test fail.Then I fix it.
+then the fixtures are unable to direct parase into test function as a valueable,so I deside to make a dictionaly and use the "P1"/"P2" as the key to index the real P1 and P2
+![Test Pass](image-15.png)
+![alt text](image-16.png)
+and in this way,I also added the remove_piece test in test_board.py
+![board](image-17.png)
+
+then is the time to make the controler which is used to contral the game statement

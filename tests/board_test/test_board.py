@@ -63,3 +63,27 @@ def test_place_vaild_position(x,y,player):
 def test_place_invaild_position(x,y,player,expected):
     with pytest.raises(expected):
         result=board.place_piece(x,y,player)
+
+@pytest.mark.parametrize(
+    "x, y",
+    [
+        (9, 9),
+        (0, 0),
+        (0, 9),
+        (9, 0),
+    ]
+)
+def test_remove_vaild_piece(x,y):
+    result=board.remove_piece(x,y)
+    assert result==(x,y)
+
+@pytest.mark.parametrize(
+    "x, y, expected",
+    [
+        (0, 10,IndexError), 
+        (9, -10,IndexError), 
+    ]
+)
+def test_remove_invaild_piece(x,y,expected):
+    with pytest.raises(expected):
+        result=board.remove_piece(x,y)

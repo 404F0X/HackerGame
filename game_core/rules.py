@@ -15,12 +15,13 @@ class RuleEngine():
         if origin is None or origin.owner != player: # if there is no piece or the piece is others
             return []
 
-        direction_pairs=[((-1,0),(1,0)),
-                         ((-1,1),(1,-1)),
-                         ((0,1),(0,-1)),
-                         ((1,1),(-1,-1)),
-                         ]
-        
+        direction_pairs=[
+            ((-1,0),(1,0)),
+            ((-1,1),(1,-1)),
+            ((0,1),(0,-1)),
+            ((1,1),(-1,-1))
+            ]
+
         lines:list[list[Piece]]=[]
         for direction_pair in direction_pairs:
             rays:list[list[Piece]]=[] # the two halves of this line
@@ -45,6 +46,7 @@ class RuleEngine():
 
 
     def find_ascends(self):
+        '''return ASCEND'''
         ascends=[] # ASCEND happens when ASCEND_LENGTH pieces with same player in one line
         for line in self.lines:
             if len(line)>=ASCEND_LENGTH:
@@ -55,6 +57,7 @@ class RuleEngine():
         '''return the total damage'''
         damage=0
         damage+=self.base_damage(ascends)
+        return damage
 
     def base_damage(self,ascends:list[list]):
         '''return the base damage equal to total element in list'''

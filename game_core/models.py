@@ -39,7 +39,7 @@ class Board():
         """Remove the piece at (x, y). Raise IndexError if out of bounds."""
         cell=self.get_cell(x,y)
         cell.piece=None
-        return
+        return x,y
     
     def place_piece(self,x:int,y:int,player:Player):
         """Place the piece into (x, y). Return piece,Raise IndexError if out of bounds,ValueError if (x,y) has piece ."""
